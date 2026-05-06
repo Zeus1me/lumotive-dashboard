@@ -287,49 +287,49 @@ def render_img(name, b):
             kpi("V3 Replaced", f"{v3r:,}", "Conservative", C['teal']),
         ], style={'display':'grid','gridTemplateColumns':'repeat(auto-fit,minmax(170px,1fr))','gap':'10px','marginBottom':'16px'})
 
-    desc=html.Div([html.P("Version 2 uses hybrid region + pixel-selective fusion. Identifies suspicious pixels "
-                          "in Echo 1 (near-range, dropout, local inconsistency), selectively replaces with Echo 2/3. "
-                          "Recommended as the main prototype.",style={'color':C['text'],'fontSize':'12px','margin':'0'})],
-                  style={'padding':'12px','backgroundColor':C['surface'],'borderRadius':'8px','border':f'1px solid {C["border"]}','marginBottom':'16px'})
+        desc=html.Div([html.P("Version 2 uses hybrid region + pixel-selective fusion. Identifies suspicious pixels "
+                              "in Echo 1 (near-range, dropout, local inconsistency), selectively replaces with Echo 2/3. "
+                              "Recommended as the main prototype.",style={'color':C['text'],'fontSize':'12px','margin':'0'})],
+                      style={'padding':'12px','backgroundColor':C['surface'],'borderRadius':'8px','border':f'1px solid {C["border"]}','marginBottom':'16px'})
 
-    fig_v2=go.Figure()
-    if 'replaced_e2' in df_v2.columns:
-        fig_v2.add_trace(go.Bar(x=df_v2['frame_idx'],y=df_v2['replaced_e2'],name='Echo 2',marker_color=C['green']))
-        fig_v2.add_trace(go.Bar(x=df_v2['frame_idx'],y=df_v2['replaced_e3'],name='Echo 3',marker_color=C['blue']))
-    fig_v2.update_layout(**PL,title='V2: Replacements Per Frame',height=300,barmode='stack',xaxis_title='Frame',yaxis_title='Pixels',legend=dict(orientation='h',y=-0.2))
+        fig_v2=go.Figure()
+        if 'replaced_e2' in df_v2.columns:
+            fig_v2.add_trace(go.Bar(x=df_v2['frame_idx'],y=df_v2['replaced_e2'],name='Echo 2',marker_color=C['green']))
+            fig_v2.add_trace(go.Bar(x=df_v2['frame_idx'],y=df_v2['replaced_e3'],name='Echo 3',marker_color=C['blue']))
+        fig_v2.update_layout(**PL,title='V2: Replacements Per Frame',height=300,barmode='stack',xaxis_title='Frame',yaxis_title='Pixels',legend=dict(orientation='h',y=-0.2))
 
-    # Sample grids
-    grid_children = []
-    for fi in sorted(b['sample_grids'].keys())[:3]:
-        sg=b['sample_grids'][fi]
-        def hm(g,t,cs_='Turbo'):
-            f=go.Figure(data=go.Heatmap(z=np.flipud(np.array(g)),colorscale=cs_,showscale=True,colorbar=dict(thickness=10,len=0.8)))
-            f.update_layout(**PL,title=dict(text=t,font=dict(size=12)),height=320,margin=dict(l=10,r=10,t=40,b=10),xaxis=dict(showticklabels=False,scaleanchor='y'),yaxis=dict(showticklabels=False)); return f
-        def mhm(g,t):
-            f=go.Figure(data=go.Heatmap(z=np.flipud(np.array(g,dtype=float)),colorscale=[[0,'#0B0E14'],[1,'#F0F2F5']],showscale=False))
-            f.update_layout(**PL,title=dict(text=t,font=dict(size=12)),height=320,margin=dict(l=10,r=10,t=40,b=10),xaxis=dict(showticklabels=False,scaleanchor='y'),yaxis=dict(showticklabels=False)); return f
-        def dhm(g,t):
-            f=go.Figure(data=go.Heatmap(z=np.flipud(np.array(g,dtype=float)),colorscale=[[0,'#0B0E14'],[.33,'#3B82F6'],[.66,'#FBBF24'],[1,'#F472B6']],showscale=False))
-            f.update_layout(**PL,title=dict(text=t,font=dict(size=12)),height=320,margin=dict(l=10,r=10,t=40,b=10),xaxis=dict(showticklabels=False,scaleanchor='y'),yaxis=dict(showticklabels=False)); return f
+        # Sample grids
+        grid_children = []
+        for fi in sorted(b['sample_grids'].keys())[:3]:
+            sg=b['sample_grids'][fi]
+            def hm(g,t,cs_='Turbo'):
+                f=go.Figure(data=go.Heatmap(z=np.flipud(np.array(g)),colorscale=cs_,showscale=True,colorbar=dict(thickness=10,len=0.8)))
+                f.update_layout(**PL,title=dict(text=t,font=dict(size=12)),height=320,margin=dict(l=10,r=10,t=40,b=10),xaxis=dict(showticklabels=False,scaleanchor='y'),yaxis=dict(showticklabels=False)); return f
+            def mhm(g,t):
+                f=go.Figure(data=go.Heatmap(z=np.flipud(np.array(g,dtype=float)),colorscale=[[0,'#0B0E14'],[1,'#F0F2F5']],showscale=False))
+                f.update_layout(**PL,title=dict(text=t,font=dict(size=12)),height=320,margin=dict(l=10,r=10,t=40,b=10),xaxis=dict(showticklabels=False,scaleanchor='y'),yaxis=dict(showticklabels=False)); return f
+            def dhm(g,t):
+                f=go.Figure(data=go.Heatmap(z=np.flipud(np.array(g,dtype=float)),colorscale=[[0,'#0B0E14'],[.33,'#3B82F6'],[.66,'#FBBF24'],[1,'#F472B6']],showscale=False))
+                f.update_layout(**PL,title=dict(text=t,font=dict(size=12)),height=320,margin=dict(l=10,r=10,t=40,b=10),xaxis=dict(showticklabels=False,scaleanchor='y'),yaxis=dict(showticklabels=False)); return f
 
-        grid_children.append(html.Div([
-            html.H4(f"Frame {fi}",style={'color':C['white'],'fontFamily':mono,'fontSize':'14px','marginBottom':'8px'}),
-            html.Div([html.Div([dcc.Graph(figure=hm(sg['e1'],'Echo 1'))],style={'flex':'1'}),
-                      html.Div([dcc.Graph(figure=hm(sg['e2'],'Echo 2'))],style={'flex':'1'}),
-                      html.Div([dcc.Graph(figure=hm(sg['e3'],'Echo 3'))],style={'flex':'1'})],
-                     style={'display':'flex','gap':'8px','marginBottom':'8px'}),
-            html.Div([html.Div([dcc.Graph(figure=mhm(sg['susp_v2'],'V2 Suspicious'))],style={'flex':'1'}),
-                      html.Div([dcc.Graph(figure=dhm(sg['dec_v2'],'V2 Decision'))],style={'flex':'1'}),
-                      html.Div([dcc.Graph(figure=hm(sg['fused_v2'],'V2 Fused'))],style={'flex':'1'})],
-                     style={'display':'flex','gap':'8px','marginBottom':'8px'}),
-            html.Div([html.Div([dcc.Graph(figure=mhm(sg['susp_v3'],'V3 Suspicious'))],style={'flex':'1'}),
-                      html.Div([dcc.Graph(figure=dhm(sg['dec_v3'],'V3 Decision'))],style={'flex':'1'}),
-                      html.Div([dcc.Graph(figure=hm(sg['fused_v3'],'V3 Fused'))],style={'flex':'1'})],
-                     style={'display':'flex','gap':'8px'}),
-        ], style={'marginBottom':'24px'}))
+            grid_children.append(html.Div([
+                html.H4(f"Frame {fi}",style={'color':C['white'],'fontFamily':mono,'fontSize':'14px','marginBottom':'8px'}),
+                html.Div([html.Div([dcc.Graph(figure=hm(sg['e1'],'Echo 1'))],style={'flex':'1'}),
+                          html.Div([dcc.Graph(figure=hm(sg['e2'],'Echo 2'))],style={'flex':'1'}),
+                          html.Div([dcc.Graph(figure=hm(sg['e3'],'Echo 3'))],style={'flex':'1'})],
+                         style={'display':'flex','gap':'8px','marginBottom':'8px'}),
+                html.Div([html.Div([dcc.Graph(figure=mhm(sg['susp_v2'],'V2 Suspicious'))],style={'flex':'1'}),
+                          html.Div([dcc.Graph(figure=dhm(sg['dec_v2'],'V2 Decision'))],style={'flex':'1'}),
+                          html.Div([dcc.Graph(figure=hm(sg['fused_v2'],'V2 Fused'))],style={'flex':'1'})],
+                         style={'display':'flex','gap':'8px','marginBottom':'8px'}),
+                html.Div([html.Div([dcc.Graph(figure=mhm(sg['susp_v3'],'V3 Suspicious'))],style={'flex':'1'}),
+                          html.Div([dcc.Graph(figure=dhm(sg['dec_v3'],'V3 Decision'))],style={'flex':'1'}),
+                          html.Div([dcc.Graph(figure=hm(sg['fused_v3'],'V3 Fused'))],style={'flex':'1'})],
+                         style={'display':'flex','gap':'8px'}),
+            ], style={'marginBottom':'24px'}))
 
-    return html.Div([kpis,desc,html.Div([dcc.Graph(figure=fig_v2)],style={**cs,'marginBottom':'16px'}),
-                     html.Div(grid_children,style=cs)])
+        return html.Div([kpis,desc,html.Div([dcc.Graph(figure=fig_v2)],style={**cs,'marginBottom':'16px'}),
+                         html.Div(grid_children,style=cs)])
     except Exception as e:
         return html.Div([html.P(f"Error loading Image Fusion: {str(e)}",
                          style={'color':C['red'],'textAlign':'center','padding':'40px','fontFamily':mono})])
