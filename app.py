@@ -304,13 +304,13 @@ def render_img(name, b):
             sg=b['sample_grids'][fi]
             def hm(g,t,cs_='Turbo'):
                 f=go.Figure(data=go.Heatmap(z=np.flipud(np.array(g)),colorscale=cs_,showscale=True,colorbar=dict(thickness=10,len=0.8)))
-                f.update_layout(**PL,title=dict(text=t,font=dict(size=12)),height=320,margin=dict(l=10,r=10,t=40,b=10),xaxis=dict(showticklabels=False,scaleanchor='y'),yaxis=dict(showticklabels=False)); return f
+                f.update_layout(template="plotly_dark",paper_bgcolor="#1A1F2E",plot_bgcolor="rgba(0,0,0,0)",font=dict(family="-apple-system,sans-serif",size=11,color="#C8CDD8"),title=dict(text=t,font=dict(size=12)),height=320,margin=dict(l=10,r=10,t=40,b=10),xaxis=dict(showticklabels=False,scaleanchor='y'),yaxis=dict(showticklabels=False)); return f
             def mhm(g,t):
                 f=go.Figure(data=go.Heatmap(z=np.flipud(np.array(g,dtype=float)),colorscale=[[0,'#0B0E14'],[1,'#F0F2F5']],showscale=False))
-                f.update_layout(**PL,title=dict(text=t,font=dict(size=12)),height=320,margin=dict(l=10,r=10,t=40,b=10),xaxis=dict(showticklabels=False,scaleanchor='y'),yaxis=dict(showticklabels=False)); return f
+                f.update_layout(template="plotly_dark",paper_bgcolor="#1A1F2E",plot_bgcolor="rgba(0,0,0,0)",font=dict(family="-apple-system,sans-serif",size=11,color="#C8CDD8"),title=dict(text=t,font=dict(size=12)),height=320,margin=dict(l=10,r=10,t=40,b=10),xaxis=dict(showticklabels=False,scaleanchor='y'),yaxis=dict(showticklabels=False)); return f
             def dhm(g,t):
                 f=go.Figure(data=go.Heatmap(z=np.flipud(np.array(g,dtype=float)),colorscale=[[0,'#0B0E14'],[.33,'#3B82F6'],[.66,'#FBBF24'],[1,'#F472B6']],showscale=False))
-                f.update_layout(**PL,title=dict(text=t,font=dict(size=12)),height=320,margin=dict(l=10,r=10,t=40,b=10),xaxis=dict(showticklabels=False,scaleanchor='y'),yaxis=dict(showticklabels=False)); return f
+                f.update_layout(template="plotly_dark",paper_bgcolor="#1A1F2E",plot_bgcolor="rgba(0,0,0,0)",font=dict(family="-apple-system,sans-serif",size=11,color="#C8CDD8"),title=dict(text=t,font=dict(size=12)),height=320,margin=dict(l=10,r=10,t=40,b=10),xaxis=dict(showticklabels=False,scaleanchor='y'),yaxis=dict(showticklabels=False)); return f
 
             grid_children.append(html.Div([
                 html.H4(f"Frame {fi}",style={'color':C['white'],'fontFamily':mono,'fontSize':'14px','marginBottom':'8px'}),
